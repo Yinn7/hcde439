@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+
+    <title>Jiayin Yu's HCDE 439 A6: Talking to the Web!</title>
+
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+
+  <body>
+    <h1>Jiayin Yu's Assignment 6: Talking to the Web!</h1>
+
+    <div class="header">
+      <img
+        src="image/a6-circuit-operation.gif"
+        alt="Prize Claw game operation"
+        width="300"
+      />
+
+      <p>
+        In this assignment, I created a virtual claw machine called
+        Prize Claw using Arduino, p5.js, and Web Serial.
+        Users can move the joystick left or right to control the claw
+        and press the joystick to grab a toy. When a toy is caught,
+        the servo motor rotates to provide physical feedback.
+        Users can also click Restart on the webpage to reset the game.
+      </p>
+    </div>
+
+    <section>
+      <h2>1. Circuit Schematic &amp; Components</h2>
+
+      <figure>
+        <img
+          src="image/a6-schematic.jpg"
+          alt="Schematic of the A6 circuit"
+          width="300"
+        />
+
+        <figcaption>
+          The joystick's VRx pin is connected to A0, and the SW pin
+          is connected to Pin 2. The servo motor is connected to
+          Pin 9, 5V, and GND. Both components share 5V and GND
+          from the Arduino.
+        </figcaption>
+      </figure>
+
+      <p>
+        I used an Arduino Uno R3, a breadboard, a joystick,
+        and a servo motor. The joystick provides two inputs:
+        horizontal movement and button presses. The servo motor
+        works as an output.
+      </p>
+
+      <h3>Joystick</h3>
+
+      <p>
+        I connected VRx to A0 to read the horizontal movement
+        of the joystick. I connected SW to Pin 2 to detect
+        button presses. I used INPUT_PULLUP, so I do not need
+        an external resistor. The button returns 1 when released
+        and 0 when pressed. I did not use the y-axis in the joystick
+        because the claw only moves left and right.
+      </p>
+
+      <h3>Servo Motor</h3>
+
+      <p>
+        The servo motor is connected to 5V, GND, and Pin 9.
+        I used the Servo library and Servo.write() to control
+        its angle. Each time a toy is caught, the servo motor
+        rotates from 0 to 90 degrees and returns to 0 degrees
+        after 2000 milliseconds.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Circuit &amp; Operation</h2>
+
+      <figure>
+        <img
+          src="image/a6-circuit1.jpg"
+          alt="Circuit connection details1"
+          width="300"
+        />
+
+        <img
+          src="image/a6-circuit2.jpg"
+          alt="Circuit connection details2"
+          width="300"
+        />
+
+        <figcaption>
+          The circuit includes a joystick and a servo motor.
+          The joystick is connected to A0 and Pin 2, and the servo
+          motor signal wire is connected to Pin 9.
+          The Arduino is connected to the laptop through USB.
+        </figcaption>
+      </figure>
+
+      <h3>Circuit Testing</h3>
+
+      <p>
+        I first tested the joystick using the Serial Monitor
+        to check its analog readings and button state, including
+        the y-axis readings. Then I removed the y-axis connection, 
+        just keeping the x-axis and button connections.
+        Then I tested the servo motor by sending "1" and "0"
+        through the Serial Monitor to control its angle.
+        After both components worked correctly, I connected
+        the Arduino to the webpage using Web Serial.
+      </p>
+
+      <h3>Circuit &amp; Webpage Operation</h3>
+
+      <figure>
+        <img
+          src="image/a6-circuit-operation.gif"
+          alt="Two-way interaction between Arduino and the webpage"
+          width="500"
+        />
+
+        <figcaption>
+          The GIF shows the interaction between the circuit and
+          the webpage. Moving the joystick controls the claw,
+          and pressing the joystick attempts to grab a toy.
+          When a toy is caught, it disappears from the webpage,
+          the score increases by one, and the servo motor rotates.
+          Clicking Restart resets the game and the servo motor.
+        </figcaption>
+      </figure>
+
+      <h3>Design Iteration</h3>
+
+      <p>
+        During testing, I found that the claw moved too quickly,
+        making it difficult to catch the toys. I used lerp()
+        to make the movement slower and easier to control.
+        I also changed the servo motor to automatically return
+        to 0 degrees after each successful attempt.
+        This allows the servo motor to move every time
+        a toy is caught.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Arduino Code</h2>
+
+      <p>
+        The Arduino uses analogRead() to read the joystick's
+        X-axis and digitalRead() to read its button state.
+        It sends both values to the webpage at a baud rate of 9600.
+        I used a 50-millisecond delay to send
+        20 readings per second (1000 / 50 = 20).
+      </p>
+
+      <p>
+        When the Arduino receives "1" from the webpage,
+        the servo motor rotates to 90 degrees, waits for
+        2000 milliseconds, and returns to 0 degrees.
+        When it receives "0", the servo motor resets to 0 degrees.
+      </p>
+
+      <pre><code>
+// Include the Servo library.
+#include &lt;Servo.h&gt;
+
+// Define the joystick X-axis input pin.
+const int xPin = A0;
+
+// Define the joystick button input pin.
+const int swPin = 2;
+
+// Define the servo signal pin.
+const int servoPin = 9;
+
+// Create a servo object.
+Servo myServo;
+
+// Run the setup function once.
+void setup() {
+  // Start serial communication at 9600 baud.
+  Serial.begin(9600);
+
+  // Enable the internal pull-up resistor.
+  pinMode(swPin, INPUT_PULLUP);
+
+  // Connect the servo to Pin 9.
+  myServo.attach(servoPin);
+
+  // Set the initial servo position to 0 degrees.
+  myServo.write(0);
+}
+
+// Run the loop function repeatedly.
+void loop() {
+  // Read the joystick X-axis value from 0 to 1023.
+  int xValue = analogRead(xPin);
+
+  // Read the joystick button state.
+  int buttonValue = digitalRead(swPin);
+
+  // Send the X-axis value to the webpage.
+  Serial.print(xValue);
+
+  // Separate the two values with a comma.
+  Serial.print(",");
+
+  // Send the button state and start a new line.
+  Serial.println(buttonValue);
+
+  // Check whether the webpage has sent a command.
+  if (Serial.available() &gt; 0) {
+    // Read one character from the serial port.
+    char command = Serial.read();
+
+    // Check whether a toy has been caught.
+    if (command == '1') {
+      // Rotate the servo to 90 degrees.
+      myServo.write(90);
+
+      // Wait 2000 milliseconds.
+      delay(2000);
+
+      // Return the servo to 0 degrees.
+      myServo.write(0);
+    }
+
+    // Check whether the game has been restarted.
+    if (command == '0') {
+      // Reset the servo position.
+      myServo.write(0);
+    }
+  }
+
+  // Wait 50 milliseconds before the next reading.
+  delay(50);
+}
+      </code></pre>
+    </section>
+
+    <section>
+      <h2>4. Webpage Code</h2>
+
+      <p>
+        I used p5.js to create the game interface and Web Serial
+        to communicate with the Arduino. The webpage receives
+        two values from the Arduino: the joystick's X-axis
+        reading and its button state.
+      </p>
+
+      <h3>Mapping the Joystick Value</h3>
+
+      <p>
+        The Arduino Uno has a 10-bit ADC, so analogRead() gives values
+         from 0 to 1023 (2^10 - 1). I used map() to change these values 
+         to positions from 30 to 370 pixels. The canvas is 400 pixels wide. 
+         I left 30 pixels on each side to keep the claw inside the canvas.
+      </p>
+
+      <pre><code>
+// Map the joystick reading to the target position.
+let targetX = map(Number(arr[0]), 0, 1023, 30, 370);
+
+// Move the claw gradually toward the target position.
+clawX = lerp(clawX, targetX, 0.1);
+      </code></pre>
+
+      <p>
+        I used 0.1 in lerp(), so the claw moves 10% of
+        the remaining distance toward its target position
+        each time a new reading is processed.
+        This makes the movement smoother.
+      </p>
+
+      <h3>Grabbing Logic</h3>
+
+      <p>
+        The three toys are placed at horizontal positions
+        of 80, 200, and 320 pixels.
+        I used abs() to calculate the distance between
+        the claw and each toy. If the distance is less than
+        25 pixels and the toy has not been caught,
+        the attempt is successful.
+      </p>
+
+      <p>
+        I chose 25 pixels to make the game easier to play.
+        I also compared the current button state with the
+        previous button state, so holding down the joystick
+        does not trigger repeated grabbing attempts.
+      </p>
+
+      <h3>Web Serial Output</h3>
+
+      <p>
+        When a toy is caught, the webpage sends "1" to
+        the Arduino to control the servo motor.
+        When the user clicks Restart, the webpage sends "0"
+        to reset the servo motor and restores all the toys
+        and the score.
+      </p>
+
+      <p>
+        <a href="a6/sketch.js">View the complete p5.js code</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Interactive Webpage</h2>
+
+      <p>
+        Connect the Arduino to the computer and click
+        Connect Arduino to start the game.
+        Move the joystick left or right to control the claw
+        and press it to grab a toy.
+        Click Restart to play again.
+      </p>
+
+      <p>
+        <a href="a6/index.html">Play Claw</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>6. AI Usage</h2>
+
+      <p>
+        I used AI to help write the code for the claw machine's game 
+        interface, but I designed the interaction logic myself. After 
+        testing the game, I found that the claw moved too quickly, so I 
+        improved the code to reduce its sensitivity. I also referred to 
+        the examples from class to understand how the webpage and Arduino 
+        communicate. I asked AI to help me improve the code, fix errors, and 
+        understand the functions. I designed the circuit schematic, built the 
+        physical circuit, and tested the hardware and webpage interactions myself.
+      </p>
+    </section>
+
+  </body>
+</html>
