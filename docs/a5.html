@@ -132,14 +132,15 @@
       </p>
 
       <p class="feedback-update">
-        I used a similar <a href="https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/3777_Web.pdf">3-6V DC motor datasheet</a> to estimate the
-        current. At 6V, the similar motor has a stall current of 1.5A.
-        Because my motor uses 5V, I use 1.5A as the estimated maximum
-        motor current.
+        I used the <a href="https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/dc-motor-uno">Elegoo DC motor UNO tutorial</a> for the
+        motor and breadboard power supply included in my kit. Its power
+        supply module provides 5V output with a maximum output current of
+        700mA. Therefore, I use 0.7A as the maximum current available for
+        this circuit.
       </p>
 
       <p class="feedback-update">
-        According to the <a href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf">IRLZ44N datasheet</a>, the MOSFET can handle up to 47A. Since 1.5A is much
+        According to the <a href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf">IRLZ44N datasheet</a>, the MOSFET can handle up to 47A. Since 0.7A is much
         lower than 47A, this MOSFET can safely handle the motor current.
       </p>
     </section>
@@ -396,8 +397,8 @@ void loop() {
         </li>
 
         <li>
-          <a href="https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/3777_Web.pdf">
-            Example DC Motor Datasheet
+          <a href="https://wiki.elegoo.com/en/oshw-getting-started-%26-kits/dc-motor-uno">
+            Elegoo DC Motor UNO Tutorial
           </a>
         </li>
 
