@@ -266,17 +266,44 @@ sensorValue = sortedReadings[1]
 
       <h3>Question 3: 10% Sensor Noise</h3>
 
-      <p>
-        This problem is high frequency noise. To address this, 
-        I would use smoothing to reduce random fluctuations and
-        make the sensor readings more stable.
+      <p class="feedback-update">
+        This problem is high frequency noise. I use a moving average of
+        the most recent five readings to reduce random fluctuations. At
+        the beginning, there may be fewer than five readings, so I average
+        the readings collected so far.
       </p>
 
-      <pre><code>
+      <pre class="feedback-update"><code>
+// Create an empty list to store recent readings.
+readings = []
+
+// Define a function that returns a moving average.
+function smooth(newReading) {
+  // Add the new sensor reading to the list.
+  add newReading to readings
+
+  // Keep only the five most recent readings.
+  if number of readings is greater than 5 {
+    // Remove the oldest reading from the list.
+    remove the oldest reading from readings
+  }
+
+  // Start the total at zero.
+  total = 0
+
+  // Add every reading in the list to the total.
+  for each reading in readings {
+    total = total + reading
+  }
+
+  // Return the average of the readings collected so far.
+  return total / number of readings
+}
+
 // Read the sensor.
 sensorValue = readSensor()
 
-// Smooth the sensor reading.
+// Calculate the smoothed sensor value.
 smoothedValue = smooth(sensorValue)
 
 // Use the smoothed value.

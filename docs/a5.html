@@ -130,6 +130,18 @@
         on the motor and its load, so it cannot be
         calculated from the motor's voltage rating alone.
       </p>
+
+      <p class="feedback-update">
+        I used a similar <a href="https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/3777_Web.pdf">3-6V DC motor datasheet</a> to estimate the
+        current. At 6V, the similar motor has a stall current of 1.5A.
+        Because my motor uses 5V, I use 1.5A as the estimated maximum
+        motor current.
+      </p>
+
+      <p class="feedback-update">
+        According to the <a href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf">IRLZ44N datasheet</a>, the MOSFET can handle up to 47A. Since 1.5A is much
+        lower than 47A, this MOSFET can safely handle the motor current.
+      </p>
     </section>
 
     <section>
@@ -436,7 +448,16 @@ void loop() {
 
       <h4>Pseudocode</h4>
 
-      <pre><code>
+      <p class="feedback-update">
+        Motor A uses Pins 7, 6, and 5. Motor B uses Pins 8, 9, and 10.
+        Pins 7 and 8 enable the motors. The other two pins set each
+        motor's direction.
+      </p>
+
+      <pre class="feedback-update"><code>
+// Motor A: Enable = Pin 7, Input 1 = Pin 6, Input 2 = Pin 5.
+// Motor B: Enable = Pin 8, Input 1 = Pin 9, Input 2 = Pin 10.
+
 // Set Motor A control pins as OUTPUT.
 pinMode(5, OUTPUT);
 pinMode(6, OUTPUT);
@@ -451,7 +472,9 @@ pinMode(10, OUTPUT);
 digitalWrite(7, HIGH);
 digitalWrite(8, HIGH);
 
-// Move both motors forward.
+// Both motors forward:
+// Motor A: Pin 7 HIGH, Pin 6 HIGH, Pin 5 LOW.
+// Motor B: Pin 8 HIGH, Pin 9 HIGH, Pin 10 LOW.
 digitalWrite(6, HIGH);
 digitalWrite(5, LOW);
 digitalWrite(9, HIGH);
@@ -460,7 +483,9 @@ digitalWrite(10, LOW);
 // Wait one second.
 delay(1000);
 
-// Move both motors backward.
+// Both motors backward:
+// Motor A: Pin 7 HIGH, Pin 6 LOW, Pin 5 HIGH.
+// Motor B: Pin 8 HIGH, Pin 9 LOW, Pin 10 HIGH.
 digitalWrite(6, LOW);
 digitalWrite(5, HIGH);
 digitalWrite(9, LOW);
@@ -469,7 +494,9 @@ digitalWrite(10, HIGH);
 // Wait one second.
 delay(1000);
 
-// Move Motor A forward and Motor B backward.
+// Motor A forward and Motor B backward:
+// Motor A: Pin 7 HIGH, Pin 6 HIGH, Pin 5 LOW.
+// Motor B: Pin 8 HIGH, Pin 9 LOW, Pin 10 HIGH.
 digitalWrite(6, HIGH);
 digitalWrite(5, LOW);
 digitalWrite(9, LOW);
@@ -478,7 +505,9 @@ digitalWrite(10, HIGH);
 // Wait one second.
 delay(1000);
 
-// Move Motor A backward and Motor B forward.
+// Motor A backward and Motor B forward:
+// Motor A: Pin 7 HIGH, Pin 6 LOW, Pin 5 HIGH.
+// Motor B: Pin 8 HIGH, Pin 9 HIGH, Pin 10 LOW.
 digitalWrite(6, LOW);
 digitalWrite(5, HIGH);
 digitalWrite(9, HIGH);
@@ -488,12 +517,12 @@ digitalWrite(10, LOW);
 delay(1000);
       </code></pre>
 
-      <p>
-        The pseudocode uses Arduino Pins 7 and 8
-        to enable the motors. Pins 6 and 5 control
-        Motor A, while Pins 9 and 10 control Motor B.
-        Changing the input signals between HIGH
-        and LOW changes each motor's direction.
+      <p class="feedback-update">
+        Arduino Pin 7 turns Motor A on or off, and Arduino Pin 8 turns
+        Motor B on or off. Arduino Pins 6 and 5 control Motor A's direction.
+        Arduino Pins 9 and 10 control Motor B's direction. Changing the
+        direction pins from HIGH/LOW to LOW/HIGH makes the motor spin in
+        the opposite direction.
       </p>
 
       <p>
