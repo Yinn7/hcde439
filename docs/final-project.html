@@ -1,17 +1,2025 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Jiayin Yu's HCDE 439 'Final Project Page!</title>
+  <title>Jiayin Yu's HCDE 439 Final Project: Knock &amp; See</title>
 
-    <link href="style.css" rel="stylesheet" type="text/css" />
-  </head>
-  <body>
-    <h1>Jiayin Yu's Final Project!</h1>
-    <div class="header">
-      <img src="image/final-project-proposal.jpg" width="300" />
-      <p>Final project proposal</p>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    /* Image layout for the final project */
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1000px;
+      margin: 16px 0 24px;
+      align-items: start;
+    }
+
+    .project-gallery figure {
+      margin: 0;
+      min-width: 0;
+      width: auto;
+      display: block;
+    }
+
+    .project-gallery a {
+      display: block;
+    }
+
+    .project-gallery img {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: 180px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .project-gallery figcaption {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Single image */
+    .project-gallery:has(> figure:only-child) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 520px;
+    }
+
+    .project-gallery:has(> figure:only-child) img {
+      max-width: 520px;
+      height: auto;
+      max-height: 420px;
+    }
+
+    /* Two images in one row */
+    .project-gallery:has(> figure:nth-child(2):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 650px;
+    }
+
+    .project-gallery:has(> figure:nth-child(2):last-child) img {
+      max-width: 310px;
+      height: 210px;
+    }
+
+    /* Three images in one row */
+    .project-gallery:has(> figure:nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 820px;
+    }
+
+    video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .header img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+
+    /* Responsive layout for smaller screens */
+    @media (max-width: 700px) {
+      .project-gallery,
+      .project-gallery:has(> figure:nth-child(3):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-gallery img {
+        height: auto;
+        max-height: 180px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .project-gallery,
+      .project-gallery:has(> figure:nth-child(2):last-child),
+      .project-gallery:has(> figure:nth-child(3):last-child) {
+        grid-template-columns: 1fr;
+      }
+
+      .project-gallery img {
+        height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>
+    Jiayin Yu's Final Project: Knock &amp; See - Making Sounds Visible
+  </h1>
+
+  <div class="header">
+    <img
+      src="image/final-product.jpg"
+      alt="Final Knock and See product"
+      width="300"
+    />
+
+    <p>
+      Knock &amp; See is a visual notification device designed
+      to help people who are hard of hearing notice visitors
+      and package deliveries. It converts knocking sounds
+      and package placement into visual notifications
+      through an LED and an LCD.
+    </p>
+  </div>
+
+
+  <!-- ======================================== -->
+  <!-- 1. Project Overview & Demo               -->
+  <!-- ======================================== -->
+
+  <section>
+
+    <h2>1. Project Overview &amp; Demo</h2>
+
+    <h3>1.1 Project Introduction</h3>
+
+    <p>
+      The product is divided into two functional areas:
+    </p>
+
+    <ul>
+      <li>
+        <strong>Outdoor:</strong>
+        Detects knocking sounds and package placement.
+      </li>
+
+      <li>
+        <strong>Indoor:</strong>
+        Provides visual notifications through an LED and an LCD.
+      </li>
+    </ul>
+
+    <p>
+      For this prototype, I integrated both areas into one device.
+    </p>
+
+
+    <h3>1.2 Design Motivation</h3>
+
+    <p>
+      I have always been interested in accessibility and how
+      technology can help people receive information in different
+      ways. People who are deaf or hard of hearing may miss
+      important information in their daily lives, such as
+      someone knocking on their door or delivering a package.
+    </p>
+
+    <p>
+      I wanted to use physical computing to make this information
+      more accessible. My goal was to create a simple device
+      that provides visual notifications instead of relying on sound.
+    </p>
+
+
+    <h3>1.3 How It Works</h3>
+
+    <ul>
+      <li>
+        <strong>Knock Detection:</strong>
+        When someone knocks, the sound sensors detect the
+        knocking sound and trigger the LED to flash for six seconds.
+      </li>
+
+      <li>
+        <strong>Package Detection:</strong>
+        When someone places a package on the platform, the
+        platform moves downward and presses a pushbutton.
+        The LCD displays "Delivered". When the package is
+        removed, the platform returns to its original position,
+        and the LCD displays "No Delivery".
+      </li>
+    </ul>
+
+    <p>
+      Both functions can work independently. The LCD can
+      update the package status while the LED is flashing.
+    </p>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-product.jpg">
+          <img
+            src="image/final-product.jpg"
+            alt="Outdoor knocking area of the final product"
+          />
+        </a>
+        <figcaption>Outdoor knocking area.</figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/final-indoor.jpg">
+          <img
+            src="image/final-indoor.jpg"
+            alt="Indoor LCD and LED notification area"
+          />
+        </a>
+        <figcaption>Indoor LCD and LED.</figcaption>
+      </figure>
+
     </div>
-  </body>
+
+
+    <h3>1.4 Product Demo</h3>
+
+    <video width="500" controls preload="metadata">
+      <source
+        src="image/final-project-operation.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support this video.
+    </video>
+
+    <p>
+      This video demonstrates how Knock &amp; See responds
+      to knocking, package placement, and package removal.
+    </p>
+
+  </section>
+
+
+  <!-- ======================================== -->
+  <!-- 2. Technical Implementation              -->
+  <!-- ======================================== -->
+
+  <section>
+
+    <h2>2. Technical Implementation</h2>
+
+    <h3>2.1 Bill of Materials (BOM)</h3>
+
+    <h4>Electronic Components</h4>
+
+    <ul>
+      <li>1 Arduino Uno R3</li>
+      <li>2 Analog Sound Sensors</li>
+      <li>1 Pushbutton</li>
+      <li>1 LED</li>
+      <li>1 LCD1602</li>
+      <li>2 * 220 ohm Resistors</li>
+      <li>1 * 10 kohm Potentiometer</li>
+      <li>1 Breadboard</li>
+      <li>Jumper Wires</li>
+      <li>1 USB Cable</li>
+    </ul>
+
+    <h4>Physical Materials</h4>
+
+    <ul>
+      <li>Cardboard</li>
+      <li>Wooden Board (12.5 * 12.5 cm)</li>
+      <li>Metal Screw</li>
+      <li>PLA Filament</li>
+      <li>Tape and Hot Glue</li>
+      <li>3D-printed Outer Enclosure</li>
+    </ul>
+
+
+    <h3>2.2 Schematic</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-schematic.jpg">
+          <img
+            src="image/final-schematic.jpg"
+            alt="Complete hand-drawn circuit schematic"
+          />
+        </a>
+
+        <figcaption>
+          Complete circuit schematic of Knock &amp; See.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      The circuit uses two different types of inputs and
+      two different types of outputs.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Inputs:</strong>
+        Two analog sound sensors and one digital pushbutton.
+      </li>
+
+      <li>
+        <strong>Outputs:</strong>
+        One LED and one LCD1602.
+      </li>
+    </ul>
+
+    <p>
+      The Arduino collects information from the input devices,
+      processes the signals, and controls the corresponding
+      output devices. All electronic components share a
+      common ground.
+    </p>
+
+
+    <h3>2.3 Circuit and Wiring</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-circuit.jpg">
+          <img
+            src="image/final-circuit.jpg"
+            alt="Top view of the complete physical circuit"
+          />
+        </a>
+
+        <figcaption>
+          Complete circuit before adding the outer enclosure.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/final-circuit-detail.jpg">
+          <img
+            src="image/final-circuit-detail.jpg"
+            alt="Arduino, breadboard, and LCD wiring details"
+          />
+        </a>
+
+        <figcaption>
+          Wiring details of the electronic components.
+        </figcaption>
+      </figure>
+
+    </div>
+
+
+    <h4>Sound Sensors</h4>
+
+    <ul>
+      <li>Sensor A AO -> Arduino A0</li>
+      <li>Sensor B AO -> Arduino A1</li>
+      <li>VCC -> 5V</li>
+      <li>GND -> GND</li>
+    </ul>
+
+    <p>
+      I connected both sound sensors to analog input pins
+      because I needed to measure changes in the sound signals
+      instead of only receiving HIGH or LOW values.
+    </p>
+
+
+    <h4>Pushbutton</h4>
+
+    <ul>
+      <li>One terminal -> Digital Pin 2</li>
+      <li>Other terminal -> GND</li>
+    </ul>
+
+    <p>
+      I used <code>INPUT_PULLUP</code> to enable the Arduino's
+      internal pull-up resistor. When the button is released,
+      the reading is HIGH. When the button is pressed,
+      the reading is LOW.
+    </p>
+
+
+    <h4>LED</h4>
+
+    <ul>
+      <li>
+      <li>Anode (+) -> Digital Pin 9 through a 220 ohm resistor</li>
+      </li>
+
+      <li>Cathode (-) -> GND</li>
+    </ul>
+
+    <p>
+      The resistor limits the current flowing through the
+      LED and protects it from excessive current.
+    </p>
+
+
+    <h4>LCD1602</h4>
+
+    <ul>
+      <li>Pin 1 (VSS) -> GND</li>
+      <li>Pin 2 (VDD) -> 5V</li>
+      <li>Pin 3 (VO) -> Potentiometer middle pin</li>
+      <li>Pin 4 (RS) -> Digital Pin 8</li>
+      <li>Pin 5 (RW) -> GND</li>
+      <li>Pin 6 (Enable) -> Digital Pin 7</li>
+      <li>Pins 7-10 (D0-D3) -> Not connected</li>
+      <li>Pin 11 (D4) -> Digital Pin 6</li>
+      <li>Pin 12 (D5) -> Digital Pin 5</li>
+      <li>Pin 13 (D6) -> Digital Pin 4</li>
+      <li>Pin 14 (D7) -> Digital Pin 3</li>
+      <li>
+      <li>Pin 15 (Backlight Anode) -> 5V through a 220 ohm resistor</li>
+      </li>
+      <li>Pin 16 (Backlight Cathode) -> GND</li>
+    </ul>
+
+    <p>
+      The other two pins of the potentiometer are connected
+      to 5V and GND. The potentiometer works as a voltage
+      divider to adjust the LCD contrast.
+    </p>
+
+    <p>
+      I used the LCD in 4-bit mode, which requires fewer
+      Arduino pins.
+    </p>
+
+
+    <h3>2.4 Arduino Code</h3>
+
+    <p>
+      The Arduino code is divided into three main parts:
+      sound detection, LED notification, and package delivery
+      detection. I used millis() to control the timing
+      of the LED without stopping the main program.
+    </p>
+
+    <pre><code>
+// Include the LiquidCrystal library to control the LCD.
+#include &lt;LiquidCrystal.h&gt;
+
+// Define the analog input pin for Sound Sensor A.
+const int soundPinA = A0;
+
+// Define the analog input pin for Sound Sensor B.
+const int soundPinB = A1;
+
+// Define the digital output pin for the LED.
+const int ledPin = 9;
+
+// Define the digital input pin for the pushbutton.
+const int buttonPin = 2;
+
+// Initialize the LCD with RS, E, D4, D5, D6, and D7 pins.
+LiquidCrystal lcd(8, 7, 6, 5, 4, 3);
+
+// Set the sound sampling window to 50 milliseconds.
+const int sampleWindow = 50;
+
+// Set the threshold for detecting knocking sounds.
+const float threshold = 7.0;
+
+// Set the LED alert duration to 6000 milliseconds.
+const unsigned long alertDuration = 6000;
+
+// Set the LED blinking interval to 500 milliseconds.
+const unsigned long blinkInterval = 500;
+
+// Store the starting time of each sampling window.
+unsigned long sampleStart = 0;
+
+// Store the starting time of the LED alert.
+unsigned long alertStart = 0;
+
+// Store the last time the LED changed its state.
+unsigned long lastBlink = 0;
+
+// Initialize the maximum reading of Sensor A.
+int maxA = 0;
+
+// Initialize the minimum reading of Sensor A.
+int minA = 1023;
+
+// Initialize the maximum reading of Sensor B.
+int maxB = 0;
+
+// Initialize the minimum reading of Sensor B.
+int minB = 1023;
+
+// Track whether the LED alert is active.
+bool alertActive = false;
+
+// Track whether the LED is on or off.
+bool ledState = false;
+
+// Store the previous button state.
+// Use -1 to ensure the LCD updates when the program starts.
+int lastButtonState = -1;
+
+
+// Run the setup function once when the Arduino starts.
+void setup() {
+
+  // Start serial communication at 115200 baud.
+  Serial.begin(115200);
+
+  // Set the LED pin as an output.
+  pinMode(ledPin, OUTPUT);
+
+  // Turn off the LED at the beginning.
+  digitalWrite(ledPin, LOW);
+
+  // Enable the internal pull-up resistor for the pushbutton.
+  pinMode(buttonPin, INPUT_PULLUP);
+
+  // Initialize the LCD with 16 columns and 2 rows.
+  lcd.begin(16, 2);
+
+  // Move the cursor to the first column of the first row.
+  lcd.setCursor(0, 0);
+
+  // Display the package status title.
+  lcd.print("Package Status:");
+
+  // Record the starting time of the first sampling window.
+  sampleStart = millis();
+}
+
+
+// Run the loop function repeatedly.
+void loop() {
+
+  // Take an initial reading from Sensor A.
+  analogRead(soundPinA);
+
+  // Wait 100 microseconds for the analog signal to settle.
+  delayMicroseconds(100);
+
+  // Read and store the analog value from Sensor A.
+  int valueA = analogRead(soundPinA);
+
+  // Take an initial reading from Sensor B.
+  analogRead(soundPinB);
+
+  // Wait 100 microseconds for the analog signal to settle.
+  delayMicroseconds(100);
+
+  // Read and store the analog value from Sensor B.
+  int valueB = analogRead(soundPinB);
+
+  // Update the maximum reading of Sensor A.
+  maxA = max(maxA, valueA);
+
+  // Update the minimum reading of Sensor A.
+  minA = min(minA, valueA);
+
+  // Update the maximum reading of Sensor B.
+  maxB = max(maxB, valueB);
+
+  // Update the minimum reading of Sensor B.
+  minB = min(minB, valueB);
+
+  // Get the current time in milliseconds.
+  unsigned long currentTime = millis();
+
+  // Check whether the 50-millisecond sampling window has ended.
+  if (currentTime - sampleStart &gt;= sampleWindow) {
+
+    // Calculate the peak-to-peak value of Sensor A.
+    int amplitudeA = maxA - minA;
+
+    // Calculate the peak-to-peak value of Sensor B.
+    int amplitudeB = maxB - minB;
+
+    // Calculate the average peak-to-peak value of both sensors.
+    // Use 2.0 to keep the decimal part of the result.
+    float average = (amplitudeA + amplitudeB) / 2.0;
+
+    // Detect knocking when the average reaches the threshold
+    // and no LED alert is currently active.
+    if (average &gt;= threshold &amp;&amp; !alertActive) {
+
+      // Activate the LED alert.
+      alertActive = true;
+
+      // Record the starting time of the alert.
+      alertStart = currentTime;
+
+      // Record the starting time of the LED blinking cycle.
+      lastBlink = currentTime;
+
+      // Set the LED state to on.
+      ledState = true;
+
+      // Turn on the LED immediately.
+      digitalWrite(ledPin, HIGH);
+    }
+
+    // Print the label for Sensor A.
+    Serial.print("Sensor_A:");
+
+    // Print the peak-to-peak value of Sensor A.
+    Serial.print(amplitudeA);
+
+    // Print a tab and the label for Sensor B.
+    Serial.print("\tSensor_B:");
+
+    // Print the peak-to-peak value of Sensor B.
+    Serial.print(amplitudeB);
+
+    // Print a tab and the label for the average value.
+    Serial.print("\tAverage:");
+
+    // Print the average peak-to-peak value.
+    Serial.print(average);
+
+    // Print a tab and the label for the threshold.
+    Serial.print("\tThreshold:");
+
+    // Print the threshold and start a new line.
+    Serial.println(threshold);
+
+    // Reset the maximum reading of Sensor A.
+    maxA = 0;
+
+    // Reset the minimum reading of Sensor A.
+    minA = 1023;
+
+    // Reset the maximum reading of Sensor B.
+    maxB = 0;
+
+    // Reset the minimum reading of Sensor B.
+    minB = 1023;
+
+    // Start a new 50-millisecond sampling window.
+    sampleStart = currentTime;
+  }
+
+
+  // Check whether the LED alert is active.
+  if (alertActive) {
+
+    // Check whether the alert has lasted for six seconds.
+    if (currentTime - alertStart &gt;= alertDuration) {
+
+      // End the LED alert.
+      alertActive = false;
+
+      // Set the LED state to off.
+      ledState = false;
+
+      // Turn off the LED.
+      digitalWrite(ledPin, LOW);
+    }
+
+    // Check whether 500 milliseconds have passed
+    // since the last LED state change.
+    else if (currentTime - lastBlink &gt;= blinkInterval) {
+
+      // Update the time of the last LED state change.
+      lastBlink = currentTime;
+
+      // Switch the LED state between on and off.
+      ledState = !ledState;
+
+      // Update the physical LED based on its current state.
+      digitalWrite(ledPin, ledState);
+    }
+  }
+
+
+  // Read the current state of the pushbutton.
+  int buttonState = digitalRead(buttonPin);
+
+  // Update the LCD only when the button state changes.
+  if (buttonState != lastButtonState) {
+
+    // Move the cursor to the first column of the second row.
+    lcd.setCursor(0, 1);
+
+    // Check whether the pushbutton is pressed.
+    if (buttonState == LOW) {
+
+      // Display "Delivered" when a package is on the platform.
+      // Add spaces to clear any remaining characters.
+      lcd.print("Delivered       ");
+
+    // Otherwise, the pushbutton is released.
+    } else {
+
+      // Display "No Delivery" when the platform is empty.
+      // Add spaces to clear any remaining characters.
+      lcd.print("No Delivery     ");
+    }
+
+    // Save the current button state for the next comparison.
+    lastButtonState = buttonState;
+  }
+}
+    </code></pre>
+
+
+    <h3>2.5 Code Explanation</h3>
+
+    <h4>Sound Detection: Analog Readings</h4>
+
+    <p>
+      The Arduino Uno uses a 10-bit ADC, so analogRead()
+      returns values from 0 to 1023 (2^10 - 1).
+      I initialized the maximum readings to 0 and the
+      minimum readings to 1023 so that they can be updated
+      correctly during each sampling window.
+    </p>
+
+    <p>
+      Since I used two analog sound sensors, I took an
+      initial reading and waited 100 microseconds before
+      taking the second reading from each sensor.
+      This gives the analog input time to settle when
+      switching between A0 and A1.
+    </p>
+
+    <pre><code>
+analogRead(soundPinA);
+delayMicroseconds(100);
+int valueA = analogRead(soundPinA);
+
+analogRead(soundPinB);
+delayMicroseconds(100);
+int valueB = analogRead(soundPinB);
+    </code></pre>
+
+
+    <h4>Sound Detection: Average Peak-to-Peak</h4>
+
+    <p>
+      Instead of using a single analog reading, I collect
+      multiple readings from each sound sensor within
+      a 50-millisecond sampling window.
+    </p>
+
+    <p>
+      For each sensor, I calculate the difference between
+      the maximum and minimum readings during this window.
+    </p>
+
+    <p>
+      <strong>
+        Peak-to-Peak = Maximum Reading - Minimum Reading
+      </strong>
+    </p>
+
+    <p>
+      I then calculate the average peak-to-peak value
+      of the two sound sensors.
+    </p>
+
+    <p>
+      <strong>
+        Average = (Peak-to-Peak A + Peak-to-Peak B) / 2
+      </strong>
+    </p>
+
+    <pre><code>
+int amplitudeA = maxA - minA;
+int amplitudeB = maxB - minB;
+
+float average = (amplitudeA + amplitudeB) / 2.0;
+    </code></pre>
+
+    <p>
+      For example, if Sensor A has a peak-to-peak value
+      of 12 and Sensor B has a value of 8, the average is 10.
+      I used 2.0 instead of 2 to keep the decimal part
+      of the result.
+    </p>
+
+    <p>
+      Based on my experimental results, I selected a
+      threshold of 7. When the average reaches this
+      threshold, the Arduino treats the signal as a
+      potential knocking event and triggers the LED
+      if an alert is not already active.
+    </p>
+
+    <p>
+      This method allows me to measure changes in the
+      sensor signals rather than relying on a single reading.
+      The calculated values represent signal amplitude
+      in ADC counts, not sound levels in decibels.
+    </p>
+
+
+    <h4>LED: Non-blocking Timing</h4>
+
+    <p>
+      When knocking is detected, the LED flashes for six
+      seconds and changes its state every 500 milliseconds.
+    </p>
+
+    <p>
+      I used <code>millis()</code> instead of
+      <code>delay()</code> to control the LED timing.
+      While delay() pauses the main program, millis()
+      allows the program to continue running while keeping
+      track of time.
+    </p>
+
+    <pre><code>
+if (currentTime - alertStart &gt;= alertDuration) {
+  alertActive = false;
+  ledState = false;
+  digitalWrite(ledPin, LOW);
+}
+
+else if (currentTime - lastBlink &gt;= blinkInterval) {
+  lastBlink = currentTime;
+  ledState = !ledState;
+  digitalWrite(ledPin, ledState);
+}
+    </code></pre>
+
+    <p>
+      This allows the Arduino to continue checking
+      the pushbutton and updating the LCD while
+      the LED is flashing.
+    </p>
+
+    <p>
+      I also used alertActive to prevent a new knocking
+      signal from restarting the LED timer during an
+      active notification.
+    </p>
+
+
+    <h4>Pushbutton and LCD</h4>
+
+    <p>
+      The pushbutton detects whether a package is placed
+      on the delivery platform.
+    </p>
+
+    <p>
+      Since I used <code>INPUT_PULLUP</code>, the button
+      returns LOW when pressed and HIGH when released.
+    </p>
+
+    <p>
+      I used the LiquidCrystal library to control the LCD.
+      The first row displays "Package Status:", and the
+      second row displays either "Delivered" or "No Delivery".
+    </p>
+
+    <pre><code>
+if (buttonState != lastButtonState) {
+
+  lcd.setCursor(0, 1);
+
+  if (buttonState == LOW) {
+    lcd.print("Delivered       ");
+  } else {
+    lcd.print("No Delivery     ");
+  }
+
+  lastButtonState = buttonState;
+}
+    </code></pre>
+
+    <p>
+      I only update the LCD when the button state changes
+      to reduce unnecessary screen updates.
+    </p>
+
+    <p>
+      Since the LCD has 16 columns, I added spaces after
+      each message to fill the entire row. This removes
+      the remaining characters from the previous message
+      without using lcd.clear().
+    </p>
+
+  </section>
+
+
+  <!-- ======================================== -->
+  <!-- 3. Design & Development Process          -->
+  <!-- ======================================== -->
+
+  <section>
+
+    <h2>3. Design &amp; Development Process</h2>
+
+
+    <h3>3.1 Initial Concept</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-project-proposal.jpg">
+          <img
+            src="image/final-project-proposal.jpg"
+            alt="Initial concept and project proposal"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Initial project proposal of Knock &amp; See.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      My initial idea was to create an accessible device
+      that converts knocking sounds into visual notifications.
+      I also wanted to provide information about package deliveries.
+    </p>
+
+    <p>
+      I decided to divide the product into two main functions
+      and test each input and output separately before
+      integrating everything into one device.
+    </p>
+
+
+    <h3>3.2 Sound Sensor Testing</h3>
+
+    <h4>Single Sound Sensor Test</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/single-sensor-test.jpg">
+          <img
+            src="image/single-sensor-test.jpg"
+            alt="Testing a single sound sensor"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Initial testing with one sound sensor.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/plotter-single-sensor-low-peaks.png">
+          <img
+            src="image/plotter-single-sensor-low-peaks.png"
+            alt="Single sensor readings with lower peaks"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Single sensor: lower amplitude readings.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/plotter-single-sensor-high-peaks.png">
+          <img
+            src="image/plotter-single-sensor-high-peaks.png"
+            alt="Single sensor readings with higher peaks"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Single sensor: higher amplitude readings.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      One of my biggest challenges was distinguishing
+      knocking sounds from other environmental sounds.
+    </p>
+
+    <p>
+      I first tested a single sound sensor using the
+      Arduino Serial Monitor and Serial Plotter.
+      However, I found that knocking and other environmental
+      sounds sometimes produced similar readings, making
+      it difficult to select a suitable threshold.
+    </p>
+
+
+    <h4>Two Sound Sensors Test</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/dual-sensor-test.jpg">
+          <img
+            src="image/dual-sensor-test.jpg"
+            alt="Testing two sound sensors together"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Testing with two sound sensors.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/sensor-method-comparison.png">
+          <img
+            src="image/sensor-method-comparison.png"
+            alt="Comparison of different sensor calculation methods"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Comparison of different calculation methods.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      I then tested two sound sensors and explored different
+      ways to process their readings, including average,
+      sum, maximum, and difference.
+    </p>
+
+    <p>
+      After comparing these methods, I decided to calculate
+      the average of the two sensors' peak-to-peak values
+      instead of relying on only one sensor or a single
+      analog reading.
+    </p>
+
+    <p>
+      During the initial setup, I encountered unusually
+      high readings. After checking my circuit, I found
+      problems with the power and ground connections.
+      I corrected the wiring and repeated the tests.
+    </p>
+
+
+    <h4>Testing With and Without Covers</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/dual-sensor-test.jpg">
+          <img
+            src="image/dual-sensor-test.jpg"
+            alt="Two sound sensors without a cardboard cover"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Sound sensor setup without a cover.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/sensor-with-cover.jpg">
+          <img
+            src="image/sensor-with-cover.jpg"
+            alt="Two sound sensors with a cardboard cover"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Sound sensor setup with a cardboard cover.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      I wanted to explore whether changing the physical
+      structure could improve sound detection. Therefore,
+      I created a cardboard cover for the sound sensors
+      and compared their performance with and without
+      the cover.
+    </p>
+
+    <p>
+      I tested the sensors under different conditions:
+    </p>
+
+    <ul>
+      <li>Normal background noise</li>
+      <li>Knocking</li>
+      <li>Talking</li>
+      <li>Walking</li>
+    </ul>
+
+    <p>
+      I kept the sampling method consistent and compared
+      the sensor readings under different covering conditions.
+      This helped me understand how the physical environment
+      affected the sensor readings.
+    </p>
+
+
+    <h4>Sound Sensor Testing Results</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/plotter-low-amplitude-baseline.png">
+          <img
+            src="image/plotter-low-amplitude-baseline.png"
+            alt="Low-amplitude baseline sensor readings"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Low-amplitude baseline readings.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/plotter-low-amplitude-test-01.png">
+          <img
+            src="image/plotter-low-amplitude-test-01.png"
+            alt="Low-amplitude environmental interference test"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Low-amplitude sensor test.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/plotter-dual-sensor-peaks-01.png">
+          <img
+            src="image/plotter-dual-sensor-peaks-01.png"
+            alt="Two sound sensors showing distinct signal peaks"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Dual sensor peak-to-peak readings.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      After comparing the sensor readings, I found that
+      knocking generally produced higher values than
+      the other tested activities. Adding a cardboard
+      cover also increased the separation between
+      knocking signals and environmental interference
+      in my tests.
+    </p>
+
+    <p>
+      Based on these results, I decided to use two
+      sound sensors with a cardboard cover and set
+      the detection threshold to 7.
+    </p>
+
+
+    <h4>Threshold Validation</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/plotter-threshold-test.png">
+          <img
+            src="image/plotter-threshold-test.png"
+            alt="Serial Plotter showing both sensors, average, and threshold"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Testing the average peak-to-peak values
+          with a detection threshold of 7.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      I used the Serial Plotter to visualize the peak-to-peak
+      values of both sound sensors, their average, and the
+      detection threshold.
+    </p>
+
+    <p>
+      In this test, the average remained low under normal
+      conditions and exceeded the threshold of 7 during
+      knocking. This helped me verify the detection logic.
+    </p>
+
+    <p>
+      Through this process, I learned how to control
+      variables when testing sensors and choose a suitable
+      detection method based on experimental data.
+    </p>
+
+
+    <h3>3.3 Pushbutton and LCD Testing</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/button-serial-test.png">
+          <img
+            src="image/button-serial-test.png"
+            alt="Pushbutton status displayed in the Serial Monitor"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Testing the pushbutton using the Serial Monitor.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/lcd-test.jpg">
+          <img
+            src="image/lcd-test.jpg"
+            alt="LCD displaying Knock and See LCD Test"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Initial LCD display test.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/lcd-button-test.jpg">
+          <img
+            src="image/lcd-button-test.jpg"
+            alt="LCD displaying Delivered when the pushbutton is pressed"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Testing the pushbutton and LCD together.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      I first tested the pushbutton using the Serial Monitor
+      to check whether it could correctly detect pressed
+      and released states.
+    </p>
+
+    <p>
+      I also tested the LCD separately to make sure that
+      it could display text correctly. After both components
+      worked, I connected them together.
+    </p>
+
+    <p>
+      When I pressed the button, the LCD displayed
+      "Delivered". When I released it, the LCD displayed
+      "No Delivery".
+    </p>
+
+    <p>
+      This test helped me understand how to convert
+      a physical interaction into a digital signal
+      and provide visual feedback.
+    </p>
+
+
+    <h3>3.4 Circuit Integration</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-circuit.jpg">
+          <img
+            src="image/final-circuit.jpg"
+            alt="Integrated circuit before adding the enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Integrated electronic components.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/final-circuit-detail.jpg">
+          <img
+            src="image/final-circuit-detail.jpg"
+            alt="Detailed wiring of the integrated circuit"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Detailed wiring connections.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/internal-layout.jpg">
+          <img
+            src="image/internal-layout.jpg"
+            alt="Complete internal component layout"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Integrated circuit and physical structures.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      After testing the input and output devices separately,
+      I combined all the electronic components into one circuit.
+    </p>
+
+    <p>
+      One challenge was allowing the LED and LCD to
+      work independently. I used millis() instead of
+      delay() so that the Arduino could continue checking
+      the package status while the LED was flashing.
+    </p>
+
+    <p>
+      During physical assembly, I also encountered a
+      problem where the LCD displayed blocks instead
+      of text. This made me realize the importance of
+      reliable wiring and testing the circuit again
+      after moving components into the device.
+    </p>
+
+
+    <h3>3.5 Mechanical Design</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/platform-design.jpg">
+          <img
+            src="image/platform-design.jpg"
+            alt="Wooden delivery platform"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Wooden delivery platform.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/platform-support.jpg">
+          <img
+            src="image/platform-support.jpg"
+            alt="Three cardboard support strips underneath the platform"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Three platform support strips.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/platform-button.jpg">
+          <img
+            src="image/platform-button.jpg"
+            alt="Metal screw underneath the wooden platform"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Metal screw for button activation.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/platform-structure.jpg">
+          <img
+            src="image/platform-structure.jpg"
+            alt="Complete mechanical structure of the delivery platform"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Complete delivery platform structure.
+        </figcaption>
+      </figure>
+
+    </div>
+
+
+    <h4>Delivery Platform</h4>
+
+    <p>
+      The pushbutton was too small for a package to press
+      directly. I needed to create a mechanical structure
+      that could transfer the downward movement of a
+      larger platform to the button.
+    </p>
+
+    <p>
+      I used a wooden board measuring 12.5 * 12.5 cm
+      as the delivery platform.
+    </p>
+
+
+    <h4>Platform Supports</h4>
+
+    <p>
+      I used three strips underneath the wooden platform
+      to set its minimum height and limit its downward movement.
+    </p>
+
+    <p>
+      When a package is placed on the platform, the platform
+      moves downward and activates the pushbutton.
+      The three strips prevent the platform from moving
+      too far down. When the package is removed, the
+      platform returns to its original position.
+    </p>
+
+
+    <h4>Button Activation</h4>
+
+    <p>
+      I used a metal screw underneath the wooden board
+      to transfer the movement of the platform to
+      the pushbutton.
+    </p>
+
+    <p>
+      The three support strips also work as mechanical
+      stops to protect the pushbutton from excessive pressure.
+    </p>
+
+    <p>
+      Through this process, I learned that a simple
+      electronic component can support more complex
+      interactions when combined with a mechanical structure.
+    </p>
+
+
+    <h3>3.6 Enclosure Design and 3D Printing</h3>
+
+
+    <h4>LCD and LED Enclosure</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/lcd-cad.png">
+          <img
+            src="image/lcd-cad.png"
+            alt="CAD model of the LCD and LED enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          CAD model of the display enclosure.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/lcd-enclosure.jpg">
+          <img
+            src="image/lcd-enclosure.jpg"
+            alt="3D-printed LCD and LED enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          3D-printed display enclosure.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      I designed a separate enclosure for the LCD and LED.
+      I measured the actual components and created a
+      rectangular opening for the LCD and a circular
+      opening for the LED.
+    </p>
+
+    <p>
+      I used 3D printing to create the enclosure,
+      which helps secure the components and makes
+      the visual notification area easier to identify.
+    </p>
+
+
+    <h4>Sound Sensor Enclosure</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/sound-enclosure.jpg">
+          <img
+            src="image/sound-enclosure.jpg"
+            alt="Cardboard enclosure for two sound sensors"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Cardboard cover for the two sound sensors.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/internal-layout.jpg">
+          <img
+            src="image/internal-layout.jpg"
+            alt="Sound sensor enclosure connected to the circuit"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Sound sensor enclosure integrated into the prototype.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      Based on my previous experiments, I built a
+      cardboard cover for the two sound sensors.
+    </p>
+
+    <p>
+      The cover maintains the sensor arrangement used
+      during testing and helps organize the components
+      and wires.
+    </p>
+
+
+    <h4>Overall Product Enclosure</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/internal-layout.jpg">
+          <img
+            src="image/internal-layout.jpg"
+            alt="Internal component layout before adding the outer cover"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Component layout before adding the cover.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/cover-sketch.jpg">
+          <img
+            src="image/cover-sketch.jpg"
+            alt="Hand-drawn measurements and unfolded enclosure design"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Hand-drawn enclosure measurements.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      After assembling the individual components,
+      I designed an overall enclosure to hide the
+      Arduino, breadboard, and connecting wires.
+    </p>
+
+    <p>
+      The enclosure includes four openings:
+    </p>
+
+    <ul>
+      <li>A top opening for the delivery platform.</li>
+      <li>A left-side opening for the LCD and LED.</li>
+      <li>A right-side opening for the sound sensors.</li>
+      <li>A rear opening for the Arduino USB cable.</li>
+    </ul>
+
+    <p>
+      I measured the physical components and added
+      extra space around the openings to allow them
+      to fit inside the enclosure.
+    </p>
+
+    <p>
+      The overall enclosure measures 320 * 223 * 90 mm,
+      with a wall thickness of 2.4 mm.
+    </p>
+
+
+    <h4>Cardboard Prototyping</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/cover-cardboard-layout.jpg">
+          <img
+            src="image/cover-cardboard-layout.jpg"
+            alt="Measuring and marking cutting lines on cardboard"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Measuring and marking the cardboard.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/cover-comparison-top.jpg">
+          <img
+            src="image/cover-comparison-top.jpg"
+            alt="Top view comparison of cardboard and printed covers"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Top view of the two enclosure versions.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/cover-comparison.jpg">
+          <img
+            src="image/cover-comparison.jpg"
+            alt="Comparison of cardboard prototype and 3D-printed enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Cardboard prototype and 3D-printed enclosure.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      Before 3D printing the outer enclosure, I made a
+      cardboard prototype based on my measurements.
+      This helped me check the dimensions, opening positions,
+      and fit of the components before creating the final
+      printed enclosure.
+    </p>
+
+    <p>
+      Using cardboard allowed me to test the physical design
+      without spending a large amount of time and material
+      on 3D printing.
+    </p>
+
+
+    <h4>Modular 3D Printing</h4>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/cover-cad-left.png">
+          <img
+            src="image/cover-cad-left.png"
+            alt="CAD model of the left part of the enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Part A: left enclosure model.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/cover-cad-right.png">
+          <img
+            src="image/cover-cad-right.png"
+            alt="CAD model of the right part of the enclosure"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Part B: right enclosure model.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      Another challenge was that the overall enclosure
+      was larger than the available 3D printer's build area.
+    </p>
+
+    <p>
+      To solve this problem, I divided the enclosure
+      into two parts:
+    </p>
+
+    <ul>
+      <li>Part A: 190 * 223 * 90 mm</li>
+      <li>Part B: 130 * 223 * 90 mm</li>
+    </ul>
+
+    <p>
+      I selected the cutting position to avoid dividing
+      the delivery platform opening. I also designed
+      small joining strips to connect the two parts
+      from the inside.
+    </p>
+
+    <p>
+      The enclosure has an open bottom and is designed
+      to be removable from the base. This allows me
+      to access the electronic components for maintenance.
+    </p>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/cover-assembly-indoor.jpg">
+          <img
+            src="image/cover-assembly-indoor.jpg"
+            alt="Assembled 3D-printed enclosure from the indoor side"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Assembled enclosure: indoor side.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/cover-assembly-outdoor.jpg">
+          <img
+            src="image/cover-assembly-outdoor.jpg"
+            alt="Assembled 3D-printed enclosure from the outdoor side"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Assembled enclosure: outdoor side.
+        </figcaption>
+      </figure>
+
+    </div>
+
+
+    <h3>3.7 Interaction Design</h3>
+
+    <div class="project-gallery">
+
+      <figure>
+        <a href="image/final-product.jpg">
+          <img
+            src="image/final-product.jpg"
+            alt="Final product with a house-shaped roof and knocking instructions"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Outdoor knocking instructions.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/final-indoor.jpg">
+          <img
+            src="image/final-indoor.jpg"
+            alt="Indoor label and visual notification area"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Indoor label and notification area.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <a href="image/final-labels.jpg">
+          <img
+            src="image/final-labels.jpg"
+            alt="Package placement instructions on the top of the device"
+            loading="lazy"
+          />
+        </a>
+
+        <figcaption>
+          Package placement instructions.
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <p>
+      After assembling the outer enclosure, I added a
+      house-shaped roof to represent the context of the
+      product.
+    </p>
+
+    <p>
+      I divided the product into indoor and outdoor
+      interaction areas. I designed simple icons and
+      text labels to help people understand how to
+      interact with the product.
+    </p>
+
+    <p>
+      The outdoor area includes instructions for knocking
+      and placing packages. The indoor area contains
+      the LCD and LED, which provide visual notifications.
+    </p>
+
+    <p>
+      I wanted the instructions to be simple and easy
+      to understand without requiring additional explanations.
+    </p>
+
+
+    <h3>3.8 Final Testing</h3>
+
+    <p>
+      After integrating the electronic components and
+      physical structures, I planned the following tests
+      to evaluate the complete prototype:
+    </p>
+
+    <ul>
+      <li>Detecting knocking sounds.</li>
+
+      <li>
+        Checking whether background noise triggers the LED.
+      </li>
+
+      <li>Placing and removing packages.</li>
+
+      <li>
+        Updating the LCD while the LED is flashing.
+      </li>
+
+      <li>
+        Checking whether the platform returns to
+        its original position.
+      </li>
+
+      <li>
+        Checking whether the enclosure affects sensor performance.
+      </li>
+    </ul>
+
+    <p>
+      The final product demo in Section 1.4 shows the
+      complete prototype in operation.
+    </p>
+
+    <!-- Add any additional final testing results here. -->
+
+
+    <h3>3.9 Demo Feedback and Future Iteration</h3>
+
+    <p>
+      During the in-class demo, several people gave me
+      suggestions for improving the product. One suggestion
+      was to replace the pushbutton with a touch sensor
+      so that the delivery platform would not need a moving
+      mechanism or carefully positioned supports.
+      I would need to test whether the sensor could reliably
+      detect packages made of different materials.
+    </p>
+
+    <p>
+      For the next iteration, I am also considering moving
+      the display to another side of the enclosure so that
+      people can see it more easily during demonstrations.
+    </p>
+
+    <p>
+      However, in a real-world setting, the indoor display
+      and outdoor sensors would need to be separated.
+      I could use wireless communication or longer wires
+      to allow the display to be placed in a convenient
+      location inside the house.
+    </p>
+
+
+    <h3>3.10 Lessons Learned</h3>
+
+    <p>
+      Through this project, I learned how to test sensors
+      by controlling variables and comparing results.
+      This helped me choose a suitable sensor setup
+      and detection method based on experimental data.
+    </p>
+
+    <p>
+      I also learned that physical computing is not only
+      about circuits and code but also about physical design.
+      Adding cardboard covers improved sound detection
+      in my tests, while designing a mechanical platform
+      allowed me to use a simple pushbutton for package detection.
+    </p>
+
+    <p>
+      This project taught me to consider electronic,
+      mechanical, and product design solutions
+      when solving a problem.
+    </p>
+
+
+    <h3>3.11 Limitations and Future Improvements</h3>
+
+    <p>
+      The current prototype uses a fixed threshold
+      to detect knocking sounds. Other loud sounds
+      may still trigger the LED, and different
+      environments may require different thresholds.
+    </p>
+
+    <p>
+      In the future, I would like to explore more reliable
+      sound detection methods, use more durable mechanical
+      structures, and separate the indoor and outdoor
+      components through wireless communication.
+    </p>
+
+    <p>
+      I would also like to conduct usability testing
+      with people who are deaf or hard of hearing
+      to improve the product based on their needs.
+    </p>
+
+  </section>
+
+
+  <!-- ======================================== -->
+  <!-- 4. AI Usage                              -->
+  <!-- ======================================== -->
+
+  <section>
+
+    <h2>4. AI Usage</h2>
+
+    <p>
+      I used AI to help me understand electronic concepts,
+      develop and review Arduino code, troubleshoot circuit
+      problems, and explore different mechanical structures.
+    </p>
+
+    <p>
+      I developed the project concept, designed the
+      interaction logic, connected the electronic components,
+      conducted sensor experiments, measured the components,
+      created CAD models, collected data, and built
+      the physical prototype myself.
+    </p>
+
+    <p>
+      I made design decisions based on my own observations
+      and experimental results rather than directly
+      accepting AI-generated suggestions.
+    </p>
+
+  </section>
+
+</body>
+</html>
